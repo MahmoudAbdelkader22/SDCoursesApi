@@ -1,0 +1,129 @@
+{
+  "info": {
+    "name": "SDCoursesApi Documentation",
+    "description": "API documentation for SD Courses and Departments (Task 01 & Task 02).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/Courses",
+            "description": "Returns 200 with List<Course> if found, or 404 if empty."
+          }
+        },
+        {
+          "name": "Get Course By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/Courses/1",
+            "description": "Returns 200 with Course if found, or 404 if not found."
+          }
+        },
+        {
+          "name": "Get Course By Name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/Courses/CSharp",
+            "description": "Returns 200 with Course if found, or 404 if not found."
+          }
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"crs_name\": \"CSharp\",\n  \"crs_desc\": \"C# and .NET Fundamentals\",\n  \"duration\": 40,\n  \"departmentId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/Courses",
+            "description": "Adds a new course and returns 201 Created, or 400 if null."
+          }
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"crs_name\": \"CSharp Advanced\",\n  \"crs_desc\": \"Advanced .NET Topics\",\n  \"duration\": 60,\n  \"departmentId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/Courses/1",
+            "description": "Returns 400 if id != course.id, 404 if not found, or 204 No Content on success."
+          }
+        },
+        {
+          "name": "Delete Course",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/Courses/1",
+            "description": "Deletes the course and returns 200 with remaining List<Course>, or 404 if not found."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Software Development\"\n}"
+            },
+            "url": "{{baseUrl}}/api/Departments",
+            "description": "Creates a new department."
+          }
+        },
+        {
+          "name": "Get Departments & Courses Count (Custom Serialization)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/Departments/serialization",
+            "description": "Returns department name and number of courses using custom JsonSerializerOptions and JsonConverter."
+          }
+        },
+        {
+          "name": "Get Departments & Courses Count (DTO)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/Departments/dto",
+            "description": "Returns department name and number of courses using DepartmentCoursesDto."
+          }
+        }
+      ]
+    }
+  ]
+}
+
