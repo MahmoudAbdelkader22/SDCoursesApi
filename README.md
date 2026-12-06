@@ -39,3 +39,4 @@ An ASP.NET Core Web API (.NET 10) for managing Software Development (SD) courses
 4. **Test & Explore:**
    - **Swagger UI:** Open `/swagger` in your browser.
    - **Postman:** Import `SDCoursesApi/SDCoursesApi.postman_collection.json` into Postman.
+
